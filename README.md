@@ -143,12 +143,6 @@ Duration: ~2.5s
 
 ---
 
-## 📄 Complete Documentation
-
-For in-depth technical documentation, database ERD schemas, and architecture details, refer to [DOKUMENTASI_PROJECT_POS.md](DOKUMENTASI_PROJECT_POS.md).
-
----
-
 ## 📝 License
 
 This project is licensed under the [MIT License](LICENSE).
