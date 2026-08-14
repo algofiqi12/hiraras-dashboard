@@ -1,0 +1,1107 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   NEO-INDUSTRIAL COFFEE SYSTEM visual design
+   Inspired by Espresso Hardware, Commercial Roasters & Specialty Packaging.
+   Zero blur, crisp solid borders, industrial offset shadows, bold typography.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+    
+    /* Industrial Color Palette */
+    --bg-dark: #100C09;               /* Dark Espresso Base */
+    --bg-darker: #080604;             /* Machine Void */
+    --bg-card: #18130F;               /* Roasted Bean Solid Card */
+    --bg-card-hover: #221A14;         /* Metallic Steel Card Hover */
+    --border-glass: #382A20;          /* Solid Industrial Border (2px) */
+    --border-glass-glow: #D97736;     /* Solid Copper Accent Border */
+    
+    /* Copper & Metallic Tones (No Gradients) */
+    --amber-primary: #D97736;         /* Raw Solid Metallic Copper */
+    --amber-hover: #B85C20;           /* Deep Copper Weld */
+    --amber-light: #F5E5C9;           /* Unbleached Kraft Paper Cream */
+    --amber-glow: rgba(0, 0, 0, 0.4); /* Solid Offset Shadow Fallback */
+    
+    /* Machine Gauge Accents */
+    --teal-accent: #2A9D8F;          /* Industrial Pressure Gauge Teal */
+    --teal-glow: rgba(0, 0, 0, 0.4);
+    
+    --rose-accent: #B93829;          /* Roaster Fire / Oxide Red */
+    
+    /* Text Hierarchy */
+    --text-main: #F4EBE1;            /* High Contrast Cream */
+    --text-muted: #B8A89A;           /* Warm Sand Muted */
+    --text-dim: #8C7B6C;             /* Steel Etched Muted */
+
+    /* Typography: Display, Body, & Mono for Data */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+html, body {
+    background-color: var(--bg-dark) !important;
+    background-image: 
+        linear-gradient(to right, rgba(56, 42, 32, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 42, 32, 0.25) 1px, transparent 1px) !important;
+    background-size: 32px 32px !important;
+    background-attachment: fixed !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Base Typography */
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+p, span, label, td, th, div, li, a {
+    color: inherit;
+}
+
+/* Font Size Utility Helpers */
+.fs-7 { font-size: 0.85rem !important; }
+.fs-8 { font-size: 0.75rem !important; }
+.fs-9 { font-size: 0.68rem !important; }
+
+/* Data / Numerical Text Styling */
+code, kbd, samp, pre, .font-mono, td, .badge, .btn {
+    font-family: var(--font-mono), var(--font-body);
+}
+
+/* Card Utility — Neo-Industrial Box (Solid Borders & Offset Hard Shadow) */
+.glass-card {
+    background: var(--bg-card) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 2px solid var(--border-glass) !important;
+    border-radius: 4px !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    transition: all 0.15s ease-in-out;
+    color: var(--text-main) !important;
+}
+
+.glass-card:hover {
+    border-color: var(--amber-primary) !important;
+    box-shadow: 6px 6px 0px #000000 !important;
+    transform: translate(-2px, -2px);
+}
+
+.glass-card-sm {
+    border-radius: 4px !important;
+    padding: 1rem;
+}
+
+/* Dedicated Metric KPI Card */
+.metric-card {
+    background: var(--bg-card) !important;
+    border: 2px solid var(--border-glass) !important;
+    border-radius: 4px !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    padding: 1.25rem 1.25rem 1rem 1.25rem !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.15s ease-in-out;
+}
+
+.metric-card:hover {
+    border-color: var(--amber-primary) !important;
+    box-shadow: 6px 6px 0px #000000 !important;
+    transform: translate(-2px, -2px);
+}
+
+.metric-icon-box {
+    width: 44px;
+    height: 44px;
+    background: #221A14;
+    border: 1px solid var(--border-glass);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed rgba(56, 42, 32, 0.6);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* High Contrast Accent Utility Classes */
+.text-amber-glow {
+    color: var(--amber-primary) !important;
+    text-shadow: none !important;
+    font-weight: 700;
+}
+
+.text-teal-glow {
+    color: var(--teal-accent) !important;
+    text-shadow: none !important;
+    font-weight: 700;
+}
+
+.text-main {
+    color: var(--text-main) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-dim {
+    color: var(--text-dim) !important;
+}
+
+/* Buttons — Solid Industrial Copper Block */
+.btn-amber {
+    background: var(--amber-primary) !important;
+    color: #100C09 !important;
+    font-family: var(--font-heading);
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 2px solid #100C09 !important;
+    border-radius: 4px !important;
+    padding: 0.6rem 1.4rem;
+    box-shadow: 3px 3px 0px #000000 !important;
+    transition: all 0.15s ease-in-out;
+}
+
+.btn-amber * {
+    color: #100C09 !important;
+}
+
+.btn-amber:hover {
+    background: var(--amber-hover) !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px #000000 !important;
+    color: #100C09 !important;
+}
+
+.btn-outline-glass {
+    background: var(--bg-card) !important;
+    border: 2px solid var(--border-glass) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    padding: 0.6rem 1.4rem;
+    box-shadow: 2px 2px 0px #000000 !important;
+    transition: all 0.15s ease-in-out;
+    font-weight: 600;
+}
+
+.btn-outline-glass:hover {
+    background: #251D17 !important;
+    border-color: var(--amber-primary) !important;
+    color: var(--amber-light) !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #000000 !important;
+}
+
+/* Industrial Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+    border-left: 1px solid var(--border-glass);
+}
+::-webkit-scrollbar-thumb {
+    background: #382A20;
+    border: 1px solid #100C09;
+    border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--amber-primary);
+}
+
+/* Sidebar Styling — Heavy Machine Panel */
+.app-sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: #14100C !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-right: 2px solid var(--border-glass) !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.main-content {
+    margin-left: 270px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        margin-left: -270px;
+    }
+    .app-sidebar.show {
+        margin-left: 0;
+        box-shadow: 10px 0px 0px #000000;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 1rem;
+    color: var(--text-muted) !important;
+    border-radius: 4px !important;
+    border: 1px solid transparent;
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+    text-decoration: none;
+    margin-bottom: 0.4rem;
+}
+
+.nav-link-custom:hover {
+    color: var(--text-main) !important;
+    background: #221A14 !important;
+    border-color: var(--border-glass) !important;
+    transform: translateX(4px);
+}
+
+.nav-link-custom.active {
+    color: #100C09 !important;
+    background: var(--amber-primary) !important;
+    border: 1px solid #100C09 !important;
+    font-weight: 700;
+    box-shadow: 3px 3px 0px #000000 !important;
+}
+
+.nav-link-custom.active * {
+    color: #100C09 !important;
+}
+
+/* Form Controls & Inputs — Solid Tactile Inputs */
+input, select, textarea, button {
+    color-scheme: dark !important;
+}
+
+.form-control, .form-select, .form-control-glass {
+    background-color: #14100C !important;
+    border: 2px solid var(--border-glass) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-mono);
+    transition: all 0.15s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus, .form-control-glass:focus {
+    background-color: #1C1611 !important;
+    border-color: var(--amber-primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 3px 3px 0px #000000 !important;
+    outline: none;
+}
+
+.form-control::placeholder, .form-control-glass::placeholder {
+    color: var(--text-dim) !important;
+    opacity: 0.8;
+}
+
+/* Custom File Upload Button */
+input[type="file"]::file-selector-button {
+    background: #221A14;
+    border: 1px solid var(--border-glass);
+    color: var(--amber-primary);
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--amber-primary);
+    color: #100C09;
+}
+
+/* Checkboxes & Switches */
+.form-check-input {
+    background-color: #14100C !important;
+    border: 2px solid var(--border-glass) !important;
+    border-radius: 3px !important;
+}
+.form-check-input:checked {
+    background-color: var(--amber-primary) !important;
+    border-color: #100C09 !important;
+}
+
+select option, select optgroup {
+    background-color: #14100C !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-mono);
+    padding: 0.5rem;
+}
+
+select:focus option:checked, option:hover, option:focus {
+    background-color: var(--amber-primary) !important;
+    color: #100C09 !important;
+}
+
+/* Tables — Heavy Metal Grid */
+.table {
+    --bs-table-color: var(--text-main) !important;
+    --bs-table-hover-color: #FFFFFF !important;
+    --bs-table-bg: transparent !important;
+    color: var(--text-main) !important;
+}
+
+.table-glass {
+    color: var(--text-main) !important;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.table-glass th {
+    background: #221A14 !important;
+    color: var(--amber-light) !important;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--border-glass) !important;
+    border-bottom: 2px solid var(--amber-primary) !important;
+}
+
+.table-glass td {
+    background: #18130F !important;
+    color: var(--text-main) !important;
+    padding: 1rem;
+    vertical-align: middle;
+    border-top: 2px solid var(--border-glass) !important;
+    border-bottom: 2px solid var(--border-glass) !important;
+}
+
+.table-glass tr td:first-child {
+    border-left: 2px solid var(--border-glass) !important;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.table-glass tr td:last-child {
+    border-right: 2px solid var(--border-glass) !important;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.table-glass tr:hover td {
+    background: #251D17 !important;
+    border-color: var(--amber-primary) !important;
+}
+
+/* DataTables & Pagination Controls Styling */
+.dataTables_wrapper,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_processing,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-muted) !important;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    background-color: #14100C !important;
+    border: 2px solid var(--border-glass) !important;
+    color: var(--text-main) !important;
+    border-radius: 4px !important;
+    padding: 0.35rem 0.65rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button,
+.pagination .page-link {
+    color: var(--text-main) !important;
+    background: #18130F !important;
+    border: 2px solid var(--border-glass) !important;
+    border-radius: 4px !important;
+    margin: 0 2px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover,
+.pagination .page-item.active .page-link {
+    background: var(--amber-primary) !important;
+    color: #100C09 !important;
+    font-weight: 700;
+    border: 2px solid #100C09 !important;
+    box-shadow: 2px 2px 0px #000000 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover,
+.pagination .page-link:hover {
+    background: #251D17 !important;
+    color: var(--amber-light) !important;
+    border-color: var(--amber-primary) !important;
+}
+
+/* Industrial Badges */
+.badge {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-role-admin {
+    background: #2E1B11 !important;
+    border: 2px solid var(--amber-primary) !important;
+    color: var(--amber-light) !important;
+    font-weight: 700;
+    padding: 0.35em 0.8em;
+    border-radius: 2px !important;
+}
+
+.badge-role-kasir {
+    background: #112826 !important;
+    border: 2px solid var(--teal-accent) !important;
+    color: var(--teal-accent) !important;
+    font-weight: 700;
+    padding: 0.35em 0.8em;
+    border-radius: 2px !important;
+}
+
+/* Modal Styling — Solid Machine Module */
+.modal-content, .modal-content-glass {
+    background: #14100C !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 3px solid var(--amber-primary) !important;
+    border-radius: 6px !important;
+    box-shadow: 10px 10px 0px #000000 !important;
+    color: var(--text-main) !important;
+}
+
+.modal-header, .modal-body, .modal-footer {
+    border-color: var(--border-glass) !important;
+    color: var(--text-main) !important;
+}
+
+.modal-title {
+    color: var(--amber-primary) !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* Dropdown Menu Industrial Styling */
+.dropdown-menu {
+    background: #14100C !important;
+    border: 2px solid var(--amber-primary) !important;
+    border-radius: 4px !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    color: var(--text-main) !important;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.15s ease;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background: #251D17 !important;
+    color: var(--amber-light) !important;
+}
+
+/* Alerts Industrial Styling */
+.alert {
+    background: #18130F !important;
+    border: 2px solid var(--border-glass) !important;
+    border-radius: 4px !important;
+    color: var(--text-main) !important;
+    box-shadow: 3px 3px 0px #000000 !important;
+}
+.alert-success { border-color: var(--teal-accent) !important; color: #81E6D9 !important; }
+.alert-danger { border-color: var(--rose-accent) !important; color: #FEB2B2 !important; }
+.alert-warning { border-color: var(--amber-primary) !important; color: var(--amber-light) !important; }
+
+.bg-dark {
+    background-color: #100C09 !important;
+}
+
+.input-group-text {
+    background-color: #221A14 !important;
+    border: 2px solid var(--border-glass) !important;
+    color: var(--amber-primary) !important;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    border-radius: 4px 0 0 4px !important;
+}
+
+/* SweetAlert2 Industrial Overrides */
+.swal2-popup {
+    background-color: #14100C !important;
+    color: var(--text-main) !important;
+    border: 3px solid var(--amber-primary) !important;
+    border-radius: 6px !important;
+    box-shadow: 8px 8px 0px #000000 !important;
+}
+.swal2-title, .swal2-content, .swal2-html-container {
+    color: var(--text-main) !important;
+    font-family: var(--font-heading) !important;
+}
+
+/* ==========================================================================
+   KASIR POS — Enhanced UI: Tabs, Product Grid, Cart, Payment & Receipt
+   ========================================================================== */
+
+/* ---- FIX: Disable global glass-card hover shift inside POS page ---- */
+#kasir-pane .glass-card:hover,
+#riwayat-pane .glass-card:hover {
+    transform: none !important;
+    box-shadow: 4px 4px 0px #000000 !important;
+}
+
+/* ---- Nav Tab Pills — Industrial Toggle ---- */
+.nav-pills .nav-link {
+    background-color: transparent;
+    color: var(--text-muted) !important;
+    border: 2px solid var(--border-glass);
+    border-radius: 4px !important;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+.nav-pills .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--amber-primary);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+.nav-pills .nav-link:hover {
+    color: var(--amber-primary) !important;
+    border-color: var(--amber-primary);
+    background-color: rgba(217, 119, 54, 0.06);
+}
+.nav-pills .nav-link:hover::before {
+    transform: scaleX(1);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--amber-primary) !important;
+    color: #000 !important;
+    border-color: var(--amber-primary) !important;
+    box-shadow: 3px 3px 0px #000000;
+}
+.nav-pills .nav-link.active::before {
+    display: none;
+}
+
+/* ---- Category Filter Pills ---- */
+#categoryFilterPills {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-glass) transparent;
+}
+#categoryFilterPills::-webkit-scrollbar { height: 4px; }
+#categoryFilterPills::-webkit-scrollbar-thumb {
+    background: var(--border-glass);
+    border-radius: 2px;
+}
+.pill-cat {
+    white-space: nowrap;
+    transition: all 0.2s ease !important;
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.85rem !important;
+    letter-spacing: 0.03em;
+}
+.pill-cat.btn-amber.active {
+    box-shadow: 2px 2px 0px #000000 !important;
+}
+
+/* ---- Search Bar Enhancement ---- */
+#kasir-pane .input-group .form-control {
+    border-left: none !important;
+}
+#kasir-pane .input-group .input-group-text {
+    border-right: none !important;
+}
+
+/* ---- Product Grid Cards — Catalog Tiles ---- */
+.product-item .glass-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.product-item .glass-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--amber-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+.product-item .glass-card:hover {
+    border-color: var(--amber-primary) !important;
+    box-shadow: 5px 5px 0px #000000 !important;
+}
+.product-item .glass-card:hover::after {
+    transform: scaleX(1);
+}
+
+/* Product Image */
+.product-item .pos-product-img {
+    height: 140px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--border-glass);
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+.product-item .glass-card:hover .pos-product-img {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+/* Product Image Container */
+.pos-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    margin-bottom: 10px;
+}
+
+/* Category Badge over image */
+.pos-cat-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(16, 12, 9, 0.85);
+    border: 1px solid var(--border-glass);
+    color: var(--amber-primary);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15em 0.55em;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    z-index: 2;
+}
+
+/* Stock Badge */
+.pos-stock-badge {
+    font-size: 0.7rem;
+    padding: 0.2em 0.6em;
+    border-radius: 2px;
+    font-weight: 600;
+}
+.pos-stock-badge.low {
+    background: rgba(185, 56, 41, 0.2);
+    color: #FCA5A5;
+    border: 1px solid var(--rose-accent);
+}
+.pos-stock-badge.ok {
+    background: rgba(42, 157, 143, 0.12);
+    color: var(--teal-accent);
+    border: 1px solid rgba(42, 157, 143, 0.3);
+}
+
+/* Price Tag */
+.pos-price {
+    color: var(--amber-primary);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Add-to-Cart Button */
+.btn-add-cart {
+    transition: all 0.15s ease !important;
+    letter-spacing: 0.5px;
+    font-size: 0.78rem !important;
+    padding: 0.45rem 0.8rem !important;
+    position: relative;
+    overflow: hidden;
+}
+.btn-add-cart::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s ease;
+}
+.btn-add-cart:hover:not(:disabled)::before {
+    left: 100%;
+}
+.btn-add-cart:disabled {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+    background: #382A20 !important;
+    color: var(--text-dim) !important;
+    border-color: var(--border-glass) !important;
+    box-shadow: none !important;
+}
+.btn-add-cart:disabled * {
+    color: var(--text-dim) !important;
+}
+
+/* ---- Cart Sidebar — Order Panel ---- */
+.pos-cart-panel {
+    border: 2px solid var(--amber-primary) !important;
+    box-shadow: 5px 5px 0px #000000 !important;
+}
+
+.pos-cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border-glass);
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+}
+.pos-cart-header h5 { margin: 0; }
+
+.pos-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: var(--amber-primary);
+    color: #100C09;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    border-radius: 50%;
+    margin-left: 6px;
+    transition: transform 0.2s ease;
+}
+.pos-cart-count.bump {
+    animation: cartBump 0.3s ease;
+}
+@keyframes cartBump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* Cart Item List Area */
+#cartItemsList {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-glass) transparent;
+}
+#cartItemsList::-webkit-scrollbar { width: 5px; }
+#cartItemsList::-webkit-scrollbar-thumb {
+    background: var(--border-glass);
+    border-radius: 3px;
+}
+#cartItemsList::-webkit-scrollbar-track { background: transparent; }
+
+/* Cart Item Cards */
+.pos-cart-item {
+    background: #1C1611 !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 4px !important;
+    padding: 0.7rem 0.85rem !important;
+    margin-bottom: 0.5rem;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease, background 0.15s ease !important;
+}
+.pos-cart-item:hover {
+    border-color: var(--amber-primary) !important;
+    background: #221A14 !important;
+    transform: none !important;
+}
+
+/* Qty Stepper */
+.pos-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: #14100C;
+    border: 1px solid var(--border-glass);
+    border-radius: 3px;
+    padding: 1px;
+}
+.pos-qty-stepper .btn-qty {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+}
+.pos-qty-stepper .btn-qty:hover {
+    background: var(--amber-primary);
+    color: #100C09;
+}
+.pos-qty-stepper .qty-value {
+    min-width: 28px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--amber-primary);
+    font-size: 0.85rem;
+}
+
+/* Cart Item Remove Button */
+.btn-cart-remove {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 0;
+    cursor: pointer;
+    font-size: 12px;
+    transition: color 0.15s ease, transform 0.15s ease;
+    line-height: 1;
+}
+.btn-cart-remove:hover {
+    color: var(--rose-accent);
+    transform: scale(1.2);
+}
+
+/* Cart Summary Footer */
+.pos-cart-summary {
+    border-top: 2px solid var(--border-glass);
+    padding-top: 0.85rem;
+    font-family: var(--font-mono);
+}
+.pos-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    background: #14100C;
+    border: 2px solid var(--amber-primary);
+    border-radius: 4px;
+    margin-bottom: 0.85rem;
+}
+.pos-total-label {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.pos-total-value {
+    color: var(--amber-primary);
+    font-weight: 800;
+    font-size: 1.35rem;
+}
+
+/* Checkout Button Pulse */
+#btnCheckout:not(:disabled) {
+    animation: checkoutPulse 2.5s infinite ease-in-out;
+}
+#btnCheckout:disabled {
+    opacity: 0.4;
+    animation: none;
+    box-shadow: none !important;
+}
+@keyframes checkoutPulse {
+    0%, 100% { box-shadow: 3px 3px 0px #000000; }
+    50% { box-shadow: 3px 3px 0px #000000, 0 0 12px rgba(217, 119, 54, 0.3); }
+}
+
+/* ---- Payment Modal Enhancements ---- */
+.border-amber-primary {
+    border-color: var(--amber-primary) !important;
+    border-width: 2px !important;
+    border-style: solid !important;
+}
+
+/* Payment Method Toggle Buttons */
+.btn-group .btn-check:checked + .btn-outline-glass {
+    background-color: var(--amber-primary) !important;
+    color: #000 !important;
+    border-color: var(--amber-primary) !important;
+    font-weight: 700;
+    box-shadow: 2px 2px 0px #000000;
+}
+.btn-group .btn-outline-glass {
+    padding: 0.65rem 1rem !important;
+}
+
+/* Quick Money Buttons */
+#quickMoneyButtons .btn-outline-glass {
+    white-space: nowrap;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    padding: 0.4rem 0.9rem !important;
+}
+#quickMoneyButtons .btn-outline-glass:hover {
+    background-color: var(--amber-primary) !important;
+    color: #000 !important;
+    border-color: var(--amber-primary) !important;
+}
+
+/* Kembalian Result Box */
+.pos-kembalian-box {
+    background: #14100C;
+    border: 2px solid var(--border-glass);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+}
+.pos-kembalian-box.positive {
+    border-color: #2A9D8F;
+}
+.pos-kembalian-box.negative {
+    border-color: var(--rose-accent);
+}
+
+/* ---- Struk / Receipt Preview ---- */
+#strukContainer {
+    border: 2px dashed var(--border-glass) !important;
+    border-radius: 4px !important;
+    background: #0D0A08 !important;
+    position: relative;
+}
+#strukContainer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--amber-primary) 0px,
+        var(--amber-primary) 8px,
+        transparent 8px,
+        transparent 12px
+    );
+}
+
+/* ---- Riwayat Transaksi Table ---- */
+#tableRiwayatTrx th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Status Badges in Riwayat */
+.badge-method-cash {
+    background: rgba(42, 157, 143, 0.15) !important;
+    color: var(--teal-accent) !important;
+    border: 1px solid var(--teal-accent) !important;
+    font-size: 0.7rem;
+    padding: 0.3em 0.65em;
+}
+.badge-method-qris {
+    background: rgba(99, 102, 241, 0.15) !important;
+    color: #818CF8 !important;
+    border: 1px solid #6366F1 !important;
+    font-size: 0.7rem;
+    padding: 0.3em 0.65em;
+}
+
+/* ---- QRIS Panel ---- */
+#panelQris img {
+    border: 3px solid var(--amber-primary);
+    border-radius: 6px;
+}
+.qris-scan-label {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.3rem 1rem;
+    background: rgba(217, 119, 54, 0.1);
+    border: 1px solid rgba(217, 119, 54, 0.3);
+    border-radius: 3px;
+    color: var(--amber-primary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    animation: qrisBlink 1.8s infinite ease-in-out;
+}
+@keyframes qrisBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ---- Empty Cart State ---- */
+.pos-empty-cart {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+}
+.pos-empty-cart i {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    opacity: 0.3;
+    color: var(--text-dim);
+}
+
+/* ---- Responsive: Stack Cart below on smaller screens ---- */
+@media (max-width: 991.98px) {
+    .col-lg-4 .position-sticky {
+        position: relative !important;
+        top: auto !important;
+    }
+    .product-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+@media (max-width: 575.98px) {
+    .product-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
